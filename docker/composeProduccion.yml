@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  frontend:
+    image: ceder-frontend:latest
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile.frontend
+    ports:
+      - '80:80'
+    environment:
+      - NODE_ENV=production
+
+  backend:
+    image: ceder-backend:latest
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.backend
+    ports:
+      - '4000:4000'
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+
+  agente:
+    image: ceder-agente:latest
+    build:
+      context: ../agenteIA
+      dockerfile: Dockerfile.agente
+    ports:
+      - '8000:8000'
+    environment:
+      - ENV=production

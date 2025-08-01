@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile.frontend
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+    ports:
+      - '5173:5173'
+    environment:
+      - NODE_ENV=development
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.backend
+    volumes:
+      - ../backend:/app
+      - /app/node_modules
+    ports:
+      - '4000:4000'
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=mysql://root:root@host.docker.internal:3306/ceder_db
+
+  agente:
+    build:
+      context: ../agenteIA
+      dockerfile: Dockerfile.agente
+    volumes:
+      - ../agenteIA:/app
+    ports:
+      - '8000:8000'
+    environment:
+      - ENV=development
